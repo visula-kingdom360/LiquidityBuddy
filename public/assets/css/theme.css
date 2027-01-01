@@ -1,0 +1,1085 @@
+/*
+ * Liquidity Buddy - clean glass theme (loaded after Bootstrap 5.0 and default.css).
+ *
+ * One system: a calm gradient page, frosted-glass surfaces (cards, nav, menus, dialogs),
+ * one accent (the brand purple) for every button, link, check, tab and focus ring,
+ * hairline rules inside glass. Tokens first; components read only the tokens.
+ */
+:root {
+    /* Page */
+    --lb-bg: #eef0f6;
+    --lb-text: #1d2130;
+    --lb-muted: #5d6476;
+    --lb-subtle: #8a90a0;
+
+    /* Brand accent */
+    --lb-brand: #6d1a60;                 /* brand purple (default.css --color-purple, a touch brighter) */
+    --lb-brand-hover: #591350;
+    --lb-brand-dark: #2b0a2a;
+    --lb-brand-soft: rgba(109, 26, 96, 0.09);
+    --lb-brand-ring: rgba(109, 26, 96, 0.18);
+
+    /* Glass */
+    --lb-surface: rgba(255, 255, 255, 0.58);        /* cards */
+    --lb-surface-strong: rgba(255, 255, 255, 0.86); /* menus, dialogs, sticky cells: text sits on top of moving content */
+    --lb-surface-soft: rgba(255, 255, 255, 0.42);   /* inner wells: inputs at rest, segmented controls */
+    --lb-surface-solid: #ffffff;
+    --lb-border: rgba(255, 255, 255, 0.78);         /* bright glass rim */
+    --lb-line: rgba(29, 33, 48, 0.08);              /* hairlines inside glass */
+    --lb-field-border: rgba(29, 33, 48, 0.12);
+    --lb-blur: blur(20px) saturate(170%);
+    --lb-radius: 1.1rem;
+    --lb-radius-sm: 0.7rem;
+    --lb-shadow: 0 1px 2px rgba(29, 33, 48, 0.04), 0 12px 32px -8px rgba(43, 10, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --lb-shadow-lift: 0 18px 48px -12px rgba(43, 10, 42, 0.22);
+    --lb-gap: 1.25rem;
+}
+
+/* ---------- Page ---------- */
+/* An even, low-contrast wash: enough colour for the glass to read, never blotchy. Fixed, so cards scroll over it. */
+html {
+    background: var(--lb-bg);
+}
+
+body {
+    background:
+        radial-gradient(60rem 40rem at 0% 0%, rgba(214, 173, 211, 0.55), transparent 60%),
+        radial-gradient(55rem 40rem at 100% 0%, rgba(176, 200, 240, 0.55), transparent 60%),
+        radial-gradient(60rem 45rem at 50% 100%, rgba(180, 225, 214, 0.45), transparent 65%),
+        linear-gradient(180deg, #f4f1f8 0%, #eef1f8 100%);
+    background-attachment: fixed;
+    color: var(--lb-text);
+    font-size: 0.95rem;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--lb-brand);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--lb-brand-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+a.btn:hover,
+a.nav-link:hover,
+a.dropdown-item:hover,
+a.page-link:hover,
+a.navbar-brand:hover,
+a.lb-period-pill:hover {
+    text-decoration: none;
+}
+
+::selection {
+    background: rgba(109, 26, 96, 0.18);
+}
+
+/* ---------- Top navigation (light glass) ---------- */
+.lb-navbar {
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: var(--lb-blur);
+    backdrop-filter: var(--lb-blur);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1px 0 var(--lb-line), 0 8px 24px -16px rgba(43, 10, 42, 0.25);
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.lb-navbar .navbar-brand {
+    color: var(--lb-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.lb-navbar .navbar-brand:hover {
+    color: var(--lb-text);
+}
+
+.lb-navbar .nav-link {
+    color: var(--lb-muted);
+    border-radius: 999px;
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+
+.lb-navbar .nav-link:hover,
+.lb-navbar .nav-link:focus,
+.lb-navbar .nav-link.show {
+    color: var(--lb-text);
+    background: rgba(255, 255, 255, 0.75);
+}
+
+/* Current page: a brand-tinted pill (aria-current="page" is set too) */
+.lb-navbar .nav-link.active {
+    color: var(--lb-brand);
+    font-weight: 600;
+    background: var(--lb-brand-soft);
+    box-shadow: inset 0 0 0 1px rgba(109, 26, 96, 0.12);
+}
+
+.lb-navbar .navbar-toggler {
+    border: 1px solid var(--lb-field-border);
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.lb-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem var(--lb-brand-ring);
+}
+
+/* Brand, icons, avatar */
+.lb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.lb-brand-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #b8327a, #6d1a60);
+    box-shadow: 0 4px 12px rgba(109, 26, 96, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.lb-navbar .nav-link,
+.lb-navbar .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.lb-navbar .nav-link .bi {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.lb-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #b8327a, #6d1a60);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.lb-navbar .lb-profile.dropdown-toggle::after {
+    margin-left: 0.1rem;
+}
+
+/* Desktop: a little room between items. Between 1200 and 1400px the labels alone fit, so icons go. */
+@media (min-width: 1200px) {
+    .lb-navbar .navbar-nav {
+        gap: 0.1rem;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .lb-navbar .menu-item-list > .nav-item > .nav-link > .bi {
+        display: none;
+    }
+}
+
+/* Below the expand breakpoint the menu opens as a frosted list */
+@media (max-width: 1199.98px) {
+    .lb-navbar .navbar-collapse {
+        margin-top: 0.6rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--lb-line);
+        max-height: calc(100vh - 5rem);
+        overflow-y: auto;
+    }
+
+    .lb-navbar .nav-link {
+        border-radius: 0.7rem;
+        padding: 0.6rem 0.75rem !important;
+    }
+
+    .lb-navbar .dropdown-menu {
+        background: rgba(255, 255, 255, 0.5);
+        box-shadow: none;
+        margin: 0.15rem 0 0.4rem;
+    }
+}
+
+/* ---------- Menus, dialogs ---------- */
+.dropdown-menu {
+    background: var(--lb-surface-strong);
+    -webkit-backdrop-filter: var(--lb-blur);
+    backdrop-filter: var(--lb-blur);
+    border: 1px solid var(--lb-border);
+    border-radius: 0.9rem;
+    box-shadow: var(--lb-shadow-lift);
+    padding: 0.35rem;
+}
+
+.dropdown-item {
+    border-radius: 0.55rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.9rem;
+    color: var(--lb-text);
+}
+
+.dropdown-item .bi {
+    color: var(--lb-subtle);
+    width: 1rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: var(--lb-brand-soft);
+    color: var(--lb-text);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    background: var(--lb-brand);
+    color: #fff;
+}
+
+.dropdown-item.active .bi,
+.dropdown-item:active .bi {
+    color: #fff;
+}
+
+.dropdown-header {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--lb-subtle);
+}
+
+.dropdown-divider {
+    border-top-color: var(--lb-line);
+}
+
+/* Long account lists scroll inside the menu */
+.lb-dropdown-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+    min-width: 15rem;
+}
+
+.modal-content {
+    background: var(--lb-surface-strong);
+    -webkit-backdrop-filter: var(--lb-blur);
+    backdrop-filter: var(--lb-blur);
+    border: 1px solid var(--lb-border);
+    border-radius: var(--lb-radius);
+    box-shadow: 0 30px 70px -20px rgba(43, 10, 42, 0.35);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--lb-line);
+}
+
+.modal-backdrop.show {
+    opacity: 0.25;
+}
+
+/* ---------- Page header ---------- */
+/* Only vertical padding: the container's own side padding lines the title up with the cards */
+.lb-page-header {
+    padding-top: 1.75rem;
+    padding-bottom: 1rem;
+}
+
+.lb-page-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.lb-page {
+    padding-bottom: 3rem;
+}
+
+/* Full-width pages (the monthly plan): the title lines up with the full-width content below it */
+.lb-page:has(> .container-fluid) > .lb-page-header {
+    max-width: none;
+}
+
+/* ---------- Glass surfaces ---------- */
+/* The blur sits on a ::before layer, not the card itself: backdrop-filter on the card would make it
+   the containing block of any position:fixed child (a modal or offcanvas placed inside a card). */
+.lb-card,
+.lb-page .card,
+.lb-auth-card {
+    position: relative;
+    background: var(--lb-surface);
+    border: 1px solid var(--lb-border);
+    border-radius: var(--lb-radius);
+    box-shadow: var(--lb-shadow);
+}
+
+.lb-card::before,
+.lb-page .card::before,
+.lb-auth-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    -webkit-backdrop-filter: var(--lb-blur);
+    backdrop-filter: var(--lb-blur);
+    pointer-events: none;
+}
+
+.lb-card {
+    padding: var(--lb-gap);
+    margin-bottom: var(--lb-gap);
+}
+
+.lb-card > :last-child,
+.lb-card .table:last-child {
+    margin-bottom: 0;
+}
+
+.lb-section-title {
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.9rem;
+}
+
+/* Bootstrap cards on newer pages: same glass (rules above) */
+.lb-page .card-header,
+.lb-page .card-footer {
+    background: transparent;
+    border-color: var(--lb-line);
+    font-weight: 600;
+}
+
+.lb-page .card-body {
+    background: transparent;
+}
+
+/* No blur support, or the user asked for less transparency: solid surfaces */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --lb-surface: rgba(255, 255, 255, 0.94);
+        --lb-surface-strong: #ffffff;
+    }
+    .lb-navbar { background: rgba(255, 255, 255, 0.97); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --lb-surface: var(--lb-surface-solid);
+        --lb-surface-strong: var(--lb-surface-solid);
+        --lb-surface-soft: #f6f7fb;
+    }
+    .lb-navbar { background: var(--lb-surface-solid); }
+}
+
+/* ---------- Buttons: one accent ---------- */
+.btn {
+    border-radius: var(--lb-radius-sm);
+    font-weight: 500;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.btn:focus,
+.btn:active:focus {
+    box-shadow: 0 0 0 0.22rem var(--lb-brand-ring);
+}
+
+.btn-primary,
+.btn-success {
+    color: #fff;
+    background: var(--lb-brand);
+    border-color: var(--lb-brand);
+    box-shadow: 0 6px 16px -6px rgba(109, 26, 96, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-success:active {
+    color: #fff;
+    background: var(--lb-brand-hover);
+    border-color: var(--lb-brand-hover);
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled,
+.btn-success:disabled {
+    color: #fff;
+    background: var(--lb-brand);
+    border-color: var(--lb-brand);
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+/* Secondary actions: glass buttons */
+.btn-secondary,
+.btn-light,
+.btn-outline-secondary {
+    color: var(--lb-text);
+    background: rgba(255, 255, 255, 0.6);
+    border-color: var(--lb-field-border);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-light:hover,
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus,
+.btn-check:checked + .btn-outline-secondary,
+.btn-outline-secondary.active {
+    color: var(--lb-text);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(29, 33, 48, 0.2);
+}
+
+.btn-outline-primary {
+    color: var(--lb-brand);
+    background: rgba(255, 255, 255, 0.45);
+    border-color: rgba(109, 26, 96, 0.35);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-check:checked + .btn-outline-primary,
+.btn-outline-primary.active,
+.btn-outline-primary:active {
+    color: #fff;
+    background: var(--lb-brand);
+    border-color: var(--lb-brand);
+}
+
+.btn-outline-danger {
+    color: #b42335;
+    background: rgba(255, 255, 255, 0.45);
+    border-color: rgba(180, 35, 53, 0.35);
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    color: #fff;
+    background: #b42335;
+    border-color: #b42335;
+}
+
+.btn-danger {
+    background: #b42335;
+    border-color: #b42335;
+}
+
+.btn-link {
+    color: var(--lb-brand);
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    color: var(--lb-brand-hover);
+    text-decoration: underline;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--lb-field-border);
+    border-radius: var(--lb-radius-sm);
+    color: var(--lb-text);
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: rgba(29, 33, 48, 0.2);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(109, 26, 96, 0.55);
+    box-shadow: 0 0 0 0.22rem var(--lb-brand-ring);
+    color: var(--lb-text);
+}
+
+.form-control::placeholder {
+    color: var(--lb-subtle);
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+    background-color: rgba(29, 33, 48, 0.04);
+    border-color: var(--lb-line);
+    color: var(--lb-muted);
+}
+
+.form-floating > label {
+    color: var(--lb-muted);
+}
+
+.form-label,
+.col-form-label {
+    color: var(--lb-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.input-group-text {
+    background: var(--lb-surface-soft);
+    border-color: var(--lb-field-border);
+    color: var(--lb-muted);
+}
+
+.form-text {
+    color: var(--lb-muted);
+}
+
+/* Checks, radios and switches take the accent */
+.form-check-input {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(29, 33, 48, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--lb-brand);
+    border-color: var(--lb-brand);
+}
+
+.form-check-input:focus {
+    border-color: rgba(109, 26, 96, 0.55);
+    box-shadow: 0 0 0 0.22rem var(--lb-brand-ring);
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28109,26,96,0.45%29'/%3e%3c/svg%3e");
+}
+
+.form-range::-webkit-slider-thumb { background: var(--lb-brand); }
+.form-range::-moz-range-thumb { background: var(--lb-brand); }
+
+input[type="checkbox"],
+input[type="radio"],
+progress {
+    accent-color: var(--lb-brand);
+}
+
+.list-group-item {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: var(--lb-line);
+}
+
+.list-group-item.active {
+    background: var(--lb-brand);
+    border-color: var(--lb-brand);
+}
+
+/* ---------- Tables ---------- */
+.lb-page .table {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.38);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.7);
+    --bs-table-active-bg: var(--lb-brand-soft);
+    color: var(--lb-text);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.lb-page .table > thead th {
+    color: var(--lb-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--lb-line) !important;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.lb-page .table > :not(caption) > * > * {
+    padding: 0.65rem 0.75rem;
+    border-bottom-color: var(--lb-line);
+}
+
+.lb-page .table > :not(:last-child) > :last-child > * {
+    border-bottom-color: var(--lb-line);
+}
+
+.lb-page .table > tbody > tr:last-child > * {
+    border-bottom: 0;
+}
+
+.lb-page .table td .btn {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.lb-page .table-responsive {
+    border-radius: 0.6rem;
+}
+
+/* ---------- Tabs: a glass segmented control ---------- */
+.lb-page .nav-tabs {
+    display: inline-flex;
+    max-width: 100%;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 1px solid var(--lb-border);
+    border-radius: 0.9rem;
+    background: var(--lb-surface-soft);
+    box-shadow: inset 0 1px 2px rgba(29, 33, 48, 0.06);
+    flex-wrap: nowrap;
+    overflow-x: auto;      /* narrow screens scroll the tabs instead of wrapping */
+    scrollbar-width: none;
+}
+
+.lb-page .nav-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.lb-page .nav-tabs .nav-item {
+    flex-shrink: 0;
+}
+
+.lb-page .nav-tabs .nav-link {
+    border: 0;
+    margin: 0;
+    border-radius: 0.65rem;
+    color: var(--lb-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.95rem;
+    white-space: nowrap;
+}
+
+.lb-page .nav-tabs .nav-link:hover {
+    color: var(--lb-text);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.lb-page .nav-tabs .nav-link.active {
+    color: var(--lb-brand);
+    font-weight: 600;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(29, 33, 48, 0.08), 0 4px 12px -4px rgba(43, 10, 42, 0.15);
+}
+
+.lb-page .nav-pills .nav-link.active {
+    background: var(--lb-brand);
+}
+
+/* ---------- Badges, alerts, pagination ---------- */
+.badge {
+    font-weight: 600;
+    border-radius: 0.45rem;
+    padding: 0.35em 0.6em;
+}
+
+.badge.bg-secondary { background: rgba(29, 33, 48, 0.08) !important; color: var(--lb-muted); }
+.badge.bg-light     { background: rgba(255, 255, 255, 0.75) !important; color: var(--lb-text); border: 1px solid var(--lb-line); }
+.badge.bg-success   { background: #e3f4e9 !important; color: #146c43; }
+.badge.bg-info      { background: #e4effc !important; color: #1d4f9c !important; }
+.badge.bg-warning   { background: #fdf1dc !important; color: #8a5300 !important; }
+.badge.bg-danger    { background: #fde8ea !important; color: #a8202f; }
+.badge.bg-primary   { background: var(--lb-brand-soft) !important; color: var(--lb-brand); }
+
+.alert {
+    border: 1px solid var(--lb-border);
+    border-radius: var(--lb-radius-sm);
+    background: var(--lb-surface-strong);
+    color: var(--lb-text);
+    box-shadow: var(--lb-shadow);
+    border-left-width: 4px;
+}
+
+.alert-info    { border-left-color: #2f6fd0; }
+.alert-success { border-left-color: #1f8a4c; }
+.alert-warning { border-left-color: #d68a00; }
+.alert-danger  { border-left-color: #c02d3e; }
+
+.lb-page .pagination {
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    margin-top: 0.9rem;
+}
+
+.lb-page .page-link {
+    border: 1px solid var(--lb-border);
+    border-radius: 0.6rem !important;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--lb-text);
+    min-width: 2.2rem;
+    text-align: center;
+}
+
+.lb-page .page-link:hover {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--lb-brand);
+}
+
+.lb-page .page-link:focus {
+    box-shadow: 0 0 0 0.2rem var(--lb-brand-ring);
+}
+
+.lb-page .page-item.active .page-link {
+    background: var(--lb-brand);
+    border-color: var(--lb-brand);
+    color: #fff;
+}
+
+.lb-page .page-item.disabled .page-link {
+    background: transparent;
+    color: var(--lb-subtle);
+}
+
+.lb-page .error-message:empty,
+.lb-page .error-message {
+    min-height: 1.25rem;
+    font-size: 0.875rem;
+}
+
+/* Bootstrap's blue text accents follow the brand */
+.text-primary { color: var(--lb-brand) !important; }
+.bg-primary   { background-color: var(--lb-brand) !important; }
+
+/* ---------- Account page, bank rates, quick add ---------- */
+.lb-balance {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.lb-rate {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--lb-brand);
+}
+
+.lb-badge-type {
+    background: var(--lb-brand-soft);
+    color: var(--lb-brand);
+    font-weight: 600;
+}
+
+.lb-bank-name {
+    font-size: 0.95rem;
+    font-weight: 650;
+    margin: 0.5rem 0 0.25rem;
+}
+
+/* Same column widths for every bank on the Bank Rates page */
+.lb-rate-table {
+    table-layout: fixed;
+    min-width: 640px;
+}
+
+.lb-interest {
+    border-top: 1px dashed var(--lb-line);
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.lb-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.lb-quick-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.25rem;
+    border: 1px solid var(--lb-border);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--lb-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.lb-quick-btn:hover,
+.lb-quick-btn:focus {
+    border-color: #c99bbd;
+    background: var(--lb-brand-soft);
+    color: var(--lb-brand);
+}
+
+.lb-quick-btn:disabled {
+    opacity: 0.45;
+}
+
+.lb-quick-icon {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--lb-brand-soft);
+    color: var(--lb-brand);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* ---------- Internal transactions ---------- */
+.lb-kind-badge {
+    font-size: 0.8rem;
+    padding: 0.4em 0.7em;
+    background: var(--lb-brand-soft);
+    color: var(--lb-brand);
+}
+
+.lb-kind-badge[data-kind="DEPOSIT"] { background: #e5f6ec; color: #146c43; }
+.lb-kind-badge[data-kind="WITHDRAWAL"] { background: #fdf0e3; color: #a3530b; }
+.lb-kind-badge[data-kind="TRANSFER"] { background: #e7f0fd; color: #1d4f9c; }
+
+.lb-internal-summary {
+    color: var(--lb-muted);
+    border-top: 1px dashed var(--lb-line);
+    padding-top: 0.6rem;
+    margin-bottom: 0.75rem;
+    min-height: 1.6rem;
+}
+
+/* ---------- Login / sign-up ---------- */
+.lb-auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.lb-auth-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 1.25rem;
+    padding: 2rem;
+}
+
+.lb-auth-brand {
+    font-weight: 700;
+    color: var(--lb-brand);
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin-bottom: 0.25rem;
+}
+
+.lb-auth-card h1 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.lb-auth-card .form-floating > label {
+    color: var(--lb-muted);
+}
+
+.lb-auth-links {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--lb-muted);
+    margin: 0.35rem 0 0;
+}
+
+/* ---------- Payments dashboard ---------- */
+.lb-period {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--lb-border);
+    border-radius: 999px;
+    -webkit-backdrop-filter: var(--lb-blur);
+    backdrop-filter: var(--lb-blur);
+}
+
+.lb-period-pill {
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    color: var(--lb-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.lb-period-pill:hover {
+    color: var(--lb-text);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.lb-period-pill.active {
+    color: #fff;
+    background: var(--lb-brand);
+    box-shadow: 0 4px 12px rgba(102, 15, 86, 0.25);
+}
+
+.lb-stat-label {
+    color: var(--lb-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lb-stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+    line-height: 1.2;
+}
+
+.lb-stat-note {
+    color: var(--lb-muted);
+    font-size: 0.75rem;
+}
+
+.lb-pie-body {
+    display: grid;
+    grid-template-columns: minmax(140px, 200px) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.lb-pie-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.lb-pie-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.lb-pie-center-label {
+    color: var(--lb-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.lb-pie-center-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.lb-pie-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+.lb-pie-legend li {
+    display: grid;
+    grid-template-columns: 0.75rem 1fr auto;
+    grid-template-areas: "swatch name share" ". amount amount";
+    column-gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: background 0.15s;
+}
+
+.lb-pie-legend li + li {
+    border-top: 1px solid var(--lb-line);
+}
+
+.lb-pie-legend li.is-active,
+.lb-pie-legend li:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.lb-swatch {
+    grid-area: swatch;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    align-self: center;
+}
+
+.lb-legend-name { grid-area: name; font-weight: 500; }
+.lb-legend-share { grid-area: share; color: var(--lb-muted); font-variant-numeric: tabular-nums; }
+.lb-legend-amount { grid-area: amount; text-align: right; color: var(--lb-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+.lb-dir { font-weight: 600; }
+.lb-dir-in { background: #e5f6ec; color: #146c43; }
+.lb-dir-out { background: #fdecec; color: #a8292a; }
+.lb-dir-transfer { background: #e7f0fd; color: #1d4f9c; }
+
+@media (max-width: 575.98px) {
+    .lb-period { display: flex; flex-wrap: nowrap; width: 100%; }
+    .lb-period-pill { flex: 1 1 0; text-align: center; padding: 0.45rem 0.25rem; font-size: 0.8rem; white-space: nowrap; }
+    .lb-pie-body { grid-template-columns: 1fr; }
+    .lb-stat-value { font-size: 1.15rem; }
+}
+
+@media (max-width: 575.98px) {
+    .lb-card { padding: 1rem; }
+    .lb-page-header { padding-top: 1rem; }
+
+    /* Phones: tables scroll sideways inside their card instead of squeezing dates and amounts */
+    .lb-page .table-responsive .table th,
+    .lb-page .table-responsive .table td {
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Item-wise due list (Dued tab, planned incomes) ---------- */
+.lb-due-items { font-variant-numeric: tabular-nums; }
+.lb-due-items th { font-weight: 600; color: var(--lb-muted); font-size: 0.8rem; }
+.lb-due-items td { vertical-align: middle; }
+.lb-due-items .lb-due-check-col { width: 2rem; }
+.lb-due-items .due-group td { background: var(--lb-brand-soft); border-top: 1px solid var(--lb-line); padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.lb-due-items .lb-due-group-sum { color: var(--lb-muted); }
+/* Inside a group the item name is in the group row: the month row shows only its month */
+.lb-due-items .dued-row.lb-grouped td:nth-child(2) { padding-left: 1.25rem; }
+.lb-due-items .dued-row.lb-grouped .due-name,
+.lb-due-items .dued-row.lb-grouped .due-kind { display: none; }
+.lb-due-items .dued-row.lb-grouped small.d-block:first-of-type { font-size: 0.875rem; color: inherit !important; }
+.lb-due-items .due-future td { color: var(--lb-muted); }
+.lb-due-items .lb-due-carried { color: #a8292a; font-weight: 600; }
+.lb-due-items .lb-due-pay-col { width: 9.5rem; }
+.lb-due-items .due-pay { min-width: 7.5rem; }
+.lb-due-items .due-pay.lb-due-pay-off { background: transparent; border-color: transparent; color: var(--lb-muted); cursor: pointer; }
+.lb-due-items .due-pay[readonly]:not(.lb-due-pay-off) { background: var(--lb-surface-soft); }
+.lb-due-items tr.dued-row, .lb-due-items tr.due-group { cursor: pointer; }
+.lb-due-items tr.dued-row:hover td { background: rgba(109, 26, 96, 0.035); }
+.lb-due-items tr.lb-due-selected td { background: rgba(109, 26, 96, 0.04); }

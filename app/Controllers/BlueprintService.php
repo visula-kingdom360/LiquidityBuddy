@@ -17,6 +17,7 @@ class BlueprintService extends BaseController
     use Traits\DB\PaymentTraits;
     use Traits\DB\PurchaseTraits;
     use Traits\DB\TransactionTraits;
+    use Traits\DB\PlanTraits;
 
     ################# DB Direct Data Accessing Methodology #################
     public function getDatafromDB($tables, $conditions, $feilds = NULL, $organizer = NULL)
@@ -36,8 +37,6 @@ class BlueprintService extends BaseController
             $functionName = $table.'Structure';
             
             // TODO:: handle the function to check if method existing and if not return an Error
-            // if(method_exists('AdminTraits',$functionName)){
-            // }
             
             # Initate table structures 
             $this->$functionName();
@@ -219,21 +218,35 @@ class BlueprintService extends BaseController
 
         // Foreign Tables linked have data verification process
         foreach ($this->foreignKeys as $foreignFeild => $foreignTable) {
+            // Optional (nullable) foreign keys that were not supplied are skipped;
+            // the DB level constraint still guards any value that is supplied.
+            if (! isset($insertList[$foreignFeild]) || $insertList[$foreignFeild] === '') {
+                continue;
+            }
+
             $validation = $this->getDatafromDB([$foreignTable], [$foreignFeild => $insertList[$foreignFeild]], [$foreignFeild]);
 
             if(isset($validation['error_id'])){
                 return $validation;
             }
+
+            # getDatafromDB() swaps the structure in use, re-initiate the table being inserted
+            $this->$functionName();
         }
 
         $module = new DBAccess();
         $return = $module->insertCommonData($table,$proccessedDataList);
 
-        if ($return['success']) {
+        if (isset($return['success']) && $return['success']) {
             return $return;
-        }else{
-            return false;
         }
+
+        return isset($return['error_id']) ? $return : [
+            'error_id' => '0005',
+            'category' => 'Development_Issue',
+            'error_category' => 'DB Related Error',
+            'error_message'  => 'Data insertion of '.$table.' failed'
+        ];
     }
 
     public function updateDBData($table, $conditionList, $updatedList)
@@ -281,11 +294,16 @@ class BlueprintService extends BaseController
         $module = new DBAccess();
         $return = $module->updateCommonData($table,$condition, $update);
 
-        if ($return['success']) {
+        if (isset($return['success']) && $return['success']) {
             return $return;
-        }else{
-            return false;
         }
+
+        return isset($return['error_id']) ? $return : [
+            'error_id' => '0007',
+            'category' => 'Development_Issue',
+            'error_category' => 'DB Related Error',
+            'error_message'  => 'Data update of '.$table.' failed'
+        ];
     }
 
     public function handlePOSTBodyDataList()
@@ -293,10 +311,6 @@ class BlueprintService extends BaseController
         return $this->request->getPost();
     }
 
-    public function handlePOSTAPIBodyDataList()
-    {
-        return $this->request->getJson('request_data');
-    }
 
     public function errorHandleLogAndPageRedirection($errorDataList, $redirect = '')
     {
@@ -354,12 +368,5 @@ class BlueprintService extends BaseController
         return $jwt;
     }
 
-    public function decodeJWT($jwt){
-        $secretKey = $this->getSecretKey();
-        
-        $decoded = JWT::decode($jwt, new \Firebase\JWT\Key($secretKey, 'HS256'));
-
-        return $decoded;
-    }
 
 }

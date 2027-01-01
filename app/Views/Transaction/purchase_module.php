@@ -2,6 +2,7 @@
 <script type="text/javascript" charset="utf8" src="<?= base_url('assets/js/transaction/purchase.js') ?>"></script>
 <div class="mb-3 transaction-type-list d-none" id="purchase">
     <h3>Purchase Transaction</h3>
+    <p class="text-muted">Buying several items? Use the <a href="<?= base_url('purchase/cart') ?>"><i class="bi bi-cart3"></i> Shopping cart</a>: saved items per shop, units and one discount for the whole bill.</p>
     <div class="form">
         <div class="mb-3 d-flex row">
             <div class="col-12 mb-3">
@@ -37,6 +38,7 @@
                                 <th>Unit Price</th>
                                 <th>Discount Per Unit</th>
                                 <th>Discount</th>
+                                <th class="text-end">Line Total</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -45,7 +47,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="5"><button id="addRowBtn" class="btn btn-primary">Add Row</button></td>
+                                <td colspan="7"><button type="button" id="addRowBtn" class="btn btn-primary">Add Row</button></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -55,7 +57,7 @@
                 <div class="form-floating">
                     <select class="form-select current-account-list" name="current-account-list" id="current-account-list">
                         <?php foreach($accountInfo['accounts'] as $key => $account){ ?>
-                            <option class="<?= $account['AccountSessionID']?> <?php if($key == 1){echo 'd-none';} ?>" value="<?= $account['AccountSessionID']?>" data-running-balance="<?= number_format($account['AccountCurrentBalance'],2)?>"><?= $account['AccountName'] ?></option>
+                            <option class="<?= $account['AccountSessionID']?>" value="<?= $account['AccountSessionID']?>" data-running-balance="<?= number_format($account['AccountCurrentBalance'],2)?>"><?= esc($account['AccountName']) ?></option>
                         <?php } ?>
                     </select>
                     <label for="to-account-list" class="form-label">Current Account:</label>
@@ -72,6 +74,7 @@
                     <label for="from-account-list" class="form-label">Shops:</label>
                 </div>
             </div>
+            <?= view('Transaction/payment_method_select', ['paymentMethodInfo' => $paymentMethodInfo ?? [], 'label' => 'Pay with', 'showReference' => true]) ?>
         </div>
     </div>
     <div class="mb-3 justify-content-center">

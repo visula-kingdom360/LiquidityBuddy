@@ -1,8 +1,56 @@
 $(document).ready(function(){
 
+    var $income = $('#income');
+
+    // ---- Planned income: receive open planned receivables item by item (monthly plan, recurring ...) ----
+    // Each row has its own amount; a different amount than planned changes that month's plan (settle "actual").
+    var planned = LB.DueItems($income.find('#planned-income-table'), function () {
+        $income.find('#planned-total').val(LB.money(planned.total()));
+    });
+    planned.setMode('actual');
+
+    /** Preselect account, method and budget when every ticked income agrees (its own account only; never a shared one). */
+    function applyPlanned() {
+        var $rows = $($.map(planned.selected(), function (item) { return item.$row.get(0); }));
+        var same = function (attr) {
+            var values = $.unique($rows.map(function () { return $(this).attr(attr) || ''; }).get());
+            return (values.length === 1 && values[0]) ? values[0] : null;
+        };
+
+        var account = same('data-account');
+        if (account && $income.find('#current-account-list option[value="' + account + '"]').length) {
+            $income.find('#current-account-list').val(account).trigger('change');
+            var method = same('data-method');
+            if (method && $income.find('.payment-method-list option[value="' + method + '"]').length) {
+                $income.find('.payment-method-list').val(method).trigger('change');
+            }
+        }
+
+        var budget = same('data-budget');
+        if (budget && $income.find('#budget-list option[value="' + budget + '"]').length) {
+            $income.find('#budget-list').val(budget);
+        }
+    }
+
+    function setPlannedMode(on) {
+        $income.find('#planned-income-section').toggleClass('d-none', !on);
+        $income.find('#description-input').toggleClass('d-none', on);
+        $income.find('#income-amount-input').toggleClass('d-none', on);
+        $income.find('#planned-total-input').toggleClass('d-none', !on);
+        $income.find('#payment-btn').text(on ? 'Receive' : 'Make Payment');
+    }
+
+    $income.find('#planned-income-table').on('change', '.payment-check, .due-group-check, .due-select-all', applyPlanned);
+
     $('#income input[name="income-type"]').on('click',function(){
         var selection = $(this).val();
-        if(selection == 'one-time'){
+        setPlannedMode(selection === 'planned');
+        if(selection == 'planned'){
+            $('#income #initate-date').addClass('d-none');
+            $('#income #until-period').addClass('d-none');
+            $('#income #until-date').addClass('d-none');
+            $('#income #first-payment-section').addClass('d-none');
+        }else if(selection == 'one-time'){
             $('#income #initate-date').addClass('d-none');
             $('#income #until-period').addClass('d-none');
             $('#income #until-date').addClass('d-none');
@@ -33,69 +81,73 @@ $(document).ready(function(){
     })
 
     $('#income #payment-btn').on('click',function(){
-        console.log('clicked');
+        // Planned income: each ticked item is received on its own, through the ledger like a receivable in the Dued tab.
+        // An amount equal to the plan settles it as planned; a different one changes that month's plan to match.
+        if ($('#income input[name="income-type"]:checked').val() === 'planned') {
+            var problem = planned.problem();
+            if (problem) {
+                LB.showError(problem === 'Please select at least one due.' ? 'Tick the planned income you received.' : problem);
+                return;
+            }
+
+            LB.post('js-request/payment/settle-items', {
+                items: planned.payload(),
+                mode: 'actual',
+                account_id: $income.find('#current-account-list').val(),
+                payment_method: LB.paymentMethodOf($income),
+                budget_id: $income.find('#budget-list').val(),
+                reference: $income.find('#reference').val()
+            }, function (response) {
+                LB.flash(response.response);
+                window.location.reload();
+            }, null, $(this));
+            return;
+        }
+
         var amount = $('#income #amount').val();
         var description = $('#income #description').val();
-        console.log(amount);
-        if(amount == '' || amount == 0){
-            $('#common-error').text('Please enter amount');
+        if(amount == '' || LB.amountValue(amount) <= 0){
+            LB.showError('Please enter amount');
             return;
         }
 
-        console.log(description);
         if(description == ''){
-            $('#common-error').text('Please enter description');
+            LB.showError('Please enter description');
             return;
         }
 
-        var type = $('input[name="income-type"]:checked').val();
-        var collectionPlan = [];
-        console.log(collectionPlan);
+        var type = $('#income input[name="income-type"]:checked').val();
+        var schedule = '';
+
         if(type == 'till'){
-            var date = $('#start-date').val();
-            var planType = $('#until-plan-type').val();
-            var paymentPeriod = $('#until-payment-period').val();
-            collectionPlan = {
-                schedule_type: planType,
-                period: paymentPeriod,
-                start_date: date,
-                make_initial_payment : $('#first-payment').is(':checked')
-            }
-            
+            schedule = LB.Schedule.read({
+                type: '#until-plan-type',
+                period: '#until-payment-period',
+                startdate: '#income #start-date',
+                initial: '#income #first-payment'
+            });
         }else if(type == 'monthly'){
-            var date = $('#start-date').val();
-            collectionPlan = {
-                start_date: date,
-                schedule_type: 'C',
-                make_initial_payment : $('#first-payment').is(':checked')
-            }
+            var today = new Date().toISOString().slice(0, 10);
+            schedule = {
+                type: 'C',
+                period: 0,
+                startdate: $('#income #start-date').val() || today,
+                initial_payment: $('#income #first-payment').is(':checked')
+            };
         }
 
-        data = {
+        // $income is the tab, defined at the top (a second "var $income" here would shadow it for the whole handler)
+        LB.post('js-request/payment/income', {
             amount: amount,
             description: description,
-            account_id: $('#current-account-list').val(),
-            budget_id: $('#budget-list').val(),
-            collection_plan: collectionPlan,
+            account_id: $income.find('#current-account-list').val(),
+            payment_method: LB.paymentMethodOf($income),
+            reference: $income.find('#reference').val(),
+            budget_id: $income.find('#budget-list').val(),
+            schedule: schedule,
             type: type
-        };
-
-        $.ajax({
-            type: "POST",
-            url: base_url + "/js-request/payment/income",
-            data: data,
-            success: function (response) {
-                if(response.success == false){
-                    return;
-                }
-                // console.log(response);
-                window.location.reload();
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                console.log(xhr)
-                console.log(ajaxOptions)
-                console.log(thrownError)
-            }
-        });
+        }, function () {
+            window.location.reload();
+        }, null, $(this));
     });
 });

@@ -23,6 +23,7 @@ trait TransactionTraits{
             'AccountID'                 => 'id',
             'AccountGroupSessionID'     => 'sessionid',
             'AccountGroupName'          => 'name',
+            'AccountGroupType'          => 'grouptype',
             'AccountGroupStatus'        => 'status',
             'UserSessionID'             => 'usersessionid'
         ];
@@ -50,6 +51,7 @@ trait TransactionTraits{
             'AccountSessionID'          => 'sessionid',
             'AccountName'               => 'name',
             'AccountCurrentBalance'     => 'currentbalance',
+            'AccountNumber'             => 'accountnumber',
             'AccountCreatedDateTime'    => 'createddatetime',
             'AccountUpdatedDateTime'    => 'updateddatetime',
             'AccountStatus'             => 'status'
@@ -84,7 +86,10 @@ trait TransactionTraits{
             'TransactionPayableType'        => 'paymenttype',
             'TransactionCreatedDateTime'    => 'createddatetime',
             'TransactionUpdatedDateTime'    => 'updateddatetime',
-            'TransactionStatus'             => 'status'
+            'TransactionStatus'             => 'status',
+            'PaymentSessionID'              => 'paymentsessionid',
+            'PaymentMethodSessionID'        => 'paymentmethodsessionid',
+            'TransactionBalanceAfter'       => 'balanceafter'
         ];
         
         $this->foreignKeys = [
